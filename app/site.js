@@ -15,6 +15,8 @@ import {
   Globe,
   ChevronDown,
 } from "lucide-react";
+import Practice from "./practice";
+import useScrollMotion from "./scroll";
 import Hero from "./hero";
 import Teachers from "./teachers";
 import Artwork from "./artwork";
@@ -106,6 +108,7 @@ function Cards({ t, urls, exclude }) {
             <Link
               key={i}
               href={urls[5 + i]}
+              data-reveal={i}
               className={"course group tone" + (5 + i)}
             >
               <Artwork index={i} />
@@ -124,8 +127,8 @@ function Cards({ t, urls, exclude }) {
 function Questions({ t }) {
   return (
     <div className="questions">
-      {t.questions.map(([q, a]) => (
-        <details key={q}>
+      {t.questions.map(([q, a], i) => (
+        <details key={q} data-reveal={i}>
           <summary>
             {q}
             <Plus />
@@ -163,6 +166,8 @@ export default function Site({ page, lang, t }) {
   const [menu, setMenu] = useState(false);
   const [request, setRequest] = useState(null);
   const dialog = useRef(null);
+  const main = useRef(null);
+  useScrollMotion(main, page === 0);
   const urls = routes(lang);
   const course = t.courses[page - 5];
   const label = (id) => (id === 8 ? t.teachers : t.nav[id]);
@@ -241,7 +246,7 @@ export default function Site({ page, lang, t }) {
           </div>
         </div>
       </header>
-      <main>
+      <main ref={main} className={page === 0 ? "landing" : undefined}>
         {page === 0 ? (
           <>
             <Hero t={t} urls={urls} open={open} />
@@ -249,7 +254,11 @@ export default function Site({ page, lang, t }) {
               <div className="wrap grid grid-cols-2 gap-y-5 py-6 md:grid-cols-4">
                 {["Cześć!", "Dzień dobry!", "Dziękuję!", "Do zobaczenia!"].map(
                   (word, i) => (
-                    <div key={word} className="phrase relative text-center">
+                    <div
+                      key={word}
+                      data-reveal={i}
+                      className="phrase relative text-center"
+                    >
                       <b
                         lang="pl"
                         className="block text-lg tracking-tight sm:text-2xl"
@@ -265,14 +274,21 @@ export default function Site({ page, lang, t }) {
               </div>
             </div>
             <section id="courses" className="wrap section">
-              <h2>
-                {t.heading}
-                <Rays />
-              </h2>
+              <div data-reveal className="section-title">
+                <h2>
+                  {t.heading}
+                  <Rays />
+                </h2>
+                <Link className="secondary" href={urls[1]}>
+                  {t.browse}
+                  <ArrowRight size={18} />
+                </Link>
+              </div>
               <Cards t={t} urls={urls} />
             </section>
-            <section className="wrap section border-t border-line">
-              <div className="flex mb-9 items-baseline flex-wrap gap-5 justify-between">
+            <Practice copy={t.practice} />
+            <section className="wrap section team-block">
+              <div data-reveal className="section-title mb-9">
                 <h2>
                   <Link href={urls[8]}>{t.teachers}</Link>
                 </h2>
@@ -386,13 +402,24 @@ export default function Site({ page, lang, t }) {
         )}
         {[0, 1, 4].includes(page) && (
           <section className="wrap section grid gap-9 lg:grid-cols-[.75fr_1.25fr] lg:gap-24 border-t border-line">
-            <h2>{t.nav[3]}</h2>
+            <div data-reveal>
+              <h2>{t.nav[3]}</h2>
+              {page === 0 && (
+                <Link href={urls[4]} className="secondary mt-6 text-accent">
+                  {t.nav[4]}
+                  <ArrowUpRight size={18} />
+                </Link>
+              )}
+            </div>
             <Questions t={t} />
           </section>
         )}
         {[0, 1, 2].includes(page) && (
           <section className="bg-accent text-white">
-            <div className="wrap flex flex-wrap items-center justify-between gap-6 py-10 sm:py-12">
+            <div
+              data-reveal
+              className="wrap flex flex-wrap items-center justify-between gap-6 py-10 sm:py-12"
+            >
               <h2>{t.landing.start}</h2>
               <svg
                 aria-hidden="true"

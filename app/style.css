@@ -483,3 +483,120 @@ main:has(.slider) {
     font-size: 13px;
   }
 }
+
+@layer components {
+  .section-title {
+    @apply flex items-baseline flex-wrap gap-4 justify-between;
+  }
+  .section-title .secondary {
+    @apply border-b border-ink/40 pb-1 hover:border-accent;
+  }
+  .landing .course .art {
+    @apply w-32 motion-safe:transition-transform duration-300;
+  }
+  .landing .course:hover .art {
+    transform: rotate(-5deg) translateY(-3px);
+  }
+  .landing .course strong {
+    @apply mt-8;
+  }
+  .landing .team-block .teachers article {
+    @apply bg-transparent rounded-none border-t border-ink/20 px-0 pt-8 pb-0;
+  }
+  .team-block .teachers {
+    @apply gap-10 lg:gap-20;
+  }
+  .team-block .teachers article > p {
+    @apply sm:text-lg leading-relaxed mb-7;
+  }
+  .team-block .teachers .secondary {
+    @apply text-accent border-none w-fit gap-4 pt-0;
+  }
+  .landing .questions summary svg {
+    @apply motion-safe:transition-transform;
+  }
+  .landing details[open] p {
+    animation: answer 0.28s ease-out;
+  }
+  .practice {
+    @apply bg-[#f3efe5] py-12 lg:py-20;
+  }
+  .stops {
+    @apply mt-9 flex justify-between relative max-w-sm;
+  }
+  .stops::before {
+    content: "";
+    @apply absolute top-1.5 left-1 right-1 border-t border-dashed border-stone-500;
+  }
+  .stops span {
+    @apply flex flex-col gap-3 items-center bg-[#f3efe5] z-1 text-sm font-bold;
+  }
+  .stops span::before {
+    content: "";
+    @apply size-3.5 border-2 rounded-full bg-[#f3efe5];
+  }
+  .stops span[data-current="true"] {
+    @apply text-accent;
+  }
+  .stops span[data-current="true"]::before {
+    @apply bg-accent;
+  }
+  .ticket {
+    @apply bg-paper rounded-xl shadow-[0_7px_18px_#5b43200b];
+  }
+  .ticket-head {
+    @apply relative flex items-center justify-between text-xs font-extrabold text-accent uppercase tracking-[.15em] px-5 sm:px-9 py-5 border-b border-dashed border-stone-300;
+  }
+  .ticket-head::before,
+  .ticket-head::after {
+    content: "";
+    @apply absolute -bottom-3 rounded-full size-6 bg-[#f3efe5];
+  }
+  .ticket-head::before {
+    @apply -left-3;
+  }
+  .ticket-head::after {
+    @apply -right-3;
+  }
+  .ticket .prompt {
+    @apply text-xl sm:text-2xl font-bold text-ink tracking-tight;
+  }
+  .prompt span {
+    @apply text-accent;
+  }
+  .options {
+    @apply flex gap-2 sm:gap-3 mt-5 flex-wrap;
+  }
+  .options button {
+    @apply px-4 py-2.5 font-bold border border-line rounded-lg inline-flex gap-1 items-center enabled:hover:border-ink disabled:cursor-default;
+  }
+  .options button[aria-pressed="true"] {
+    @apply bg-red-50 border-red-400 text-red-800;
+  }
+  .options button[aria-pressed="true"]:disabled {
+    @apply bg-emerald-50 border-emerald-600 text-emerald-800;
+  }
+  @media (max-width: 460px) {
+    .options button {
+      @apply text-sm px-2.5;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .landing details[open] p {
+      animation: none;
+    }
+    .landing .course:hover .art {
+      transform: none;
+    }
+  }
+}
+@keyframes answer {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

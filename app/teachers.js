@@ -8,7 +8,7 @@ export default function Teachers({ t, open, featured = false }) {
   return (
     <div className="teachers">
       {team.map(({ name, photo }, index) => (
-        <article key={name}>
+        <article key={name} data-reveal={index}>
           <div className="flex items-center gap-5 sm:gap-7">
             {photo ? (
               <div className="portrait shrink-0">

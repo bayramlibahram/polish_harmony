@@ -27,6 +27,19 @@ export default {
     exam: ["Get ready", "for the exam."],
     club: ["Join the", "speaking club."],
   },
+  practice: {
+    title: "A little Polish",
+    hint: "Choose the word that completes the sentence.",
+    good: "That’s right!",
+    retry: "Try again.",
+    next: "Next",
+    restart: "Start again",
+    lines: [
+      "One tram ticket, please.",
+      "Coffee with milk, please.",
+      "How do I get to the beach?",
+    ],
+  },
   landing: {
     start: "Ready to get started?",
     other: "Other courses",

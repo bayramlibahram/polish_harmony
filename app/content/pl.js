@@ -27,6 +27,19 @@ export default {
     exam: ["Przygotuj się", "do egzaminu."],
     club: ["Porozmawiaj", "z nami!"],
   },
+  practice: {
+    title: "Chwila z polskim",
+    hint: "Wybierz brakujące słowo.",
+    good: "Brawo!",
+    retry: "Spróbuj jeszcze raz.",
+    next: "Dalej",
+    restart: "Od początku",
+    lines: [
+      "Kupujesz przejazd tramwajem.",
+      "Zamawiasz białą kawę.",
+      "Szukasz drogi nad morze.",
+    ],
+  },
   landing: {
     start: "Zaczynamy?",
     other: "Inne kursy",

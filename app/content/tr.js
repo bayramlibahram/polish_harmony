@@ -27,6 +27,19 @@ export default {
     exam: ["Sınava", "hazırlan."],
     club: ["Konuşma", "kulübüne katıl."],
   },
+  practice: {
+    title: "Biraz Lehçe",
+    hint: "Boşluğa uygun kelimeyi seç.",
+    good: "Doğru!",
+    retry: "Tekrar dene.",
+    next: "Sonraki",
+    restart: "Baştan başla",
+    lines: [
+      "Bir tramvay bileti lütfen.",
+      "Sütlü kahve lütfen.",
+      "Plaja nasıl gidebilirim?",
+    ],
+  },
   landing: {
     start: "Başlamaya hazır mısın?",
     other: "Diğer dersler",

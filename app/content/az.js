@@ -75,6 +75,19 @@ export default {
     exam: ["İmtahana", "hazırlaş."],
     club: ["Danışıq klubu", "səni gözləyir."],
   },
+  practice: {
+    title: "Bir az polyakca",
+    hint: "Boş yerə uyğun sözü seç.",
+    good: "Düz tapdın!",
+    retry: "Bir də yoxla.",
+    next: "Növbəti",
+    restart: "Yenidən başla",
+    lines: [
+      "Bir tramvay bileti, zəhmət olmasa.",
+      "Südlü qəhvə, zəhmət olmasa.",
+      "Çimərliyə necə gedə bilərəm?",
+    ],
+  },
   landing: {
     start: "Başlamağa hazırsan?",
     other: "Digər dərslər",
