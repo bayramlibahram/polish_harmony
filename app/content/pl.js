@@ -1,0 +1,89 @@
+export default {
+  teachers: "Nauczyciele",
+  role: "Nauczycielka języka polskiego",
+  ask: "Zapytaj o lekcje",
+  teacherMessage:
+    "Dzień dobry! Czy mogę prosić o informacje o zajęciach z {name}?",
+  group: "Grupa WhatsApp",
+
+  nav: ["Start", "Kursy", "O nas", "Częste pytania", "Kontakt"],
+  title: "Lekcje języka polskiego",
+  hero: ["Mów śmiało", "po polsku."],
+  intro:
+    "Zacznij od podstaw, przygotuj się do egzaminów B1 i TELC i ćwicz w bezpłatnym klubie konwersacyjnym.",
+  city: "Czerwono-żółty tramwaj na warszawskim Starym Mieście",
+  join: "Zapisz się",
+  browse: "Zobacz kursy",
+  heading: "Nasze kursy",
+  about: [
+    "W Polish Harmony uczymy języka polskiego osoby mówiące po azersku. Chcemy pomóc Ci swobodnie porozumiewać się na co dzień w Polsce.",
+    "Zwroty poznane na lekcjach możesz wykorzystać w klubie konwersacyjnym. Jeśli planujesz egzamin, sprawdź nasz kurs przygotowujący do egzaminów B1 i TELC.",
+  ],
+  topics: "Co będziemy ćwiczyć?",
+  language: "Wybierz język",
+  menu: "Menu",
+  close: "Zamknij",
+  contact:
+    "Masz pytania o wybór kursu, ceny lub kolejne spotkanie klubu? Napisz do nas na Instagramie.",
+  guide:
+    "Dostosuj treść wiadomości, skopiuj ją i wyślij do @polish.harmony na Instagramie.",
+  message:
+    "Dzień dobry! Chcę zacząć naukę języka polskiego. Czy możecie mi pomóc wybrać kurs?",
+  specific:
+    "Dzień dobry! Interesuje mnie program „{course}”. Czy mogę prosić o więcej informacji?",
+  label: "Twoja wiadomość",
+  copy: "Kopiuj wiadomość",
+  copied: "Skopiowano",
+  manual: "Zaznacz i skopiuj tekst",
+  write: "Napisz na Instagramie",
+  courses: [
+    {
+      name: "Polski od podstaw",
+      description:
+        "Przejdź krok po kroku od pierwszych słów do codziennych rozmów.",
+      topics: [
+        "Alfabet, głoski i poprawna wymowa",
+        "Przedstawianie się i zadawanie pytań",
+        "Rozmowy w sklepie, kawiarni i komunikacji miejskiej",
+      ],
+    },
+    {
+      name: "Egzaminy B1 i TELC",
+      description:
+        "Poznaj format egzaminu i poćwicz na przykładowych zadaniach.",
+      topics: [
+        "Rozumienie tekstu czytanego i nagrań",
+        "Pisanie listów i krótkich tekstów",
+        "Wypowiedź na zadany temat na egzaminie ustnym",
+      ],
+    },
+    {
+      name: "Klub konwersacyjny",
+      description:
+        "Rozmawiaj po polsku na codzienne tematy podczas bezpłatnych spotkań.",
+      topics: [
+        "Poznawanie nowych osób",
+        "Wyrażanie opinii i odpowiadanie na pytania",
+        "Używanie nowych zwrotów w rozmowie",
+      ],
+    },
+  ],
+  questions: [
+    [
+      "Czy mogę zacząć bez znajomości polskiego?",
+      "Tak. Na kursie od podstaw zaczynamy od wymowy głosek i prostych zwrotów.",
+    ],
+    [
+      "Jak dołączyć do klubu konwersacyjnego?",
+      "Udział jest bezpłatny. Wyślij nam na Instagramie wiadomość „Klub konwersacyjny”, aby poznać termin najbliższego spotkania i się zapisać.",
+    ],
+    [
+      "Jak przygotować się do egzaminu B1 lub TELC?",
+      "Napisz, jaki egzamin planujesz zdawać i kiedy. Podaj też swój obecny poziom. Razem dobierzemy odpowiedni program.",
+    ],
+    [
+      "Ile kosztują zajęcia i kiedy się odbywają?",
+      "Napisz nam na Instagramie, który kurs Cię interesuje. Prześlemy aktualne ceny i harmonogram.",
+    ],
+  ],
+};
