@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState, useRef } from "react";
 import {
   ArrowUpRight,
-  ArrowUp,
   ArrowRight,
   ArrowLeft,
   Plus,
@@ -13,23 +12,23 @@ import {
   Copy,
   Check,
   Globe,
+  Search,
   ChevronDown,
 } from "lucide-react";
+import BackTop from "./back-top";
+import { WordRibbon, SceneLesson } from "./scene-lessons";
+import Games from "./games";
+import CoursePicker from "./course-picker";
 import Practice from "./practice";
 import useScrollMotion from "./scroll";
+import { CafeLesson, PlayShelf } from "./home-sections";
 import Hero from "./hero";
 import Teachers from "./teachers";
-import Artwork from "./artwork";
+import { Stamp, Postcard, Skyline } from "./postcard";
 import Social, { profile } from "./social";
 import { languages, routes } from "./routes";
 
-function Logo({ href }) {
-  return (
-    <Link className="logo" href={href}>
-      <Image src="/logo.jpg" width={90} height={90} alt="Polish Harmony" />
-    </Link>
-  );
-}
+import Logo from "./logo";
 function Message({ t, initial, teacher = false }) {
   const [message, setMessage] = useState(initial);
   const [status, setStatus] = useState("copy");
@@ -111,7 +110,7 @@ function Cards({ t, urls, exclude }) {
               data-reveal={i}
               className={"course group tone" + (5 + i)}
             >
-              <Artwork index={i} />
+              <Stamp index={i} />
               <span className="circle">
                 <ArrowUpRight />
               </span>
@@ -124,10 +123,44 @@ function Cards({ t, urls, exclude }) {
   );
 }
 
-function Questions({ t }) {
+function Questions({ t, lang, contact }) {
+  const [query, setQuery] = useState("");
+  const normalize = (value) =>
+    value
+      .toLocaleLowerCase(lang)
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replaceAll("ı", "i");
+  const items = contact ? [...t.questions, ...t.lessonGuide.faq] : t.questions;
+  const results = items.filter((pair) =>
+    normalize(pair.join(" ")).includes(normalize(query.trim())),
+  );
+
   return (
     <div className="questions">
-      {t.questions.map(([q, a], i) => (
+      {contact && (
+        <div className="faq-search">
+          <Search size={19} />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.faq.search}
+            aria-label={t.faq.search}
+          />
+          {query && (
+            <button aria-label={t.faq.clear} onClick={() => setQuery("")}>
+              <X size={19} />
+            </button>
+          )}
+        </div>
+      )}
+      {results.length === 0 && (
+        <div className="py-6">
+          <p className="mb-5">{t.faq.empty}</p>
+          {contact}
+        </div>
+      )}
+      {results.map(([q, a], i) => (
         <details key={q} data-reveal={i}>
           <summary>
             {q}
@@ -141,6 +174,11 @@ function Questions({ t }) {
 }
 function Example({ t, index }) {
   const [shown, setShown] = useState(false);
+  const replies = [
+    "Za dziesięć minut.",
+    "Jasne. Pasuje Ci dziesiąta?",
+    "Lubię jeździć na rowerze. A Ty?",
+  ];
   const examples = [
     "O której jest następny tramwaj?",
     "Czy możemy przełożyć spotkanie na jutro?",
@@ -149,8 +187,10 @@ function Example({ t, index }) {
   return (
     <div className="example">
       <div className="eyebrow">{t.studio.example}</div>
-      <blockquote lang="pl">{examples[index]}</blockquote>
+      <blockquote lang="pl">— {examples[index]}</blockquote>
       {shown && <p>{t.studio.translations[index]}</p>}
+      <blockquote lang="pl">— {replies[index]}</blockquote>
+      {shown && <p>{t.lessonGuide.replies[index]}</p>}
       <button
         className="secondary mt-4"
         aria-expanded={shown}
@@ -167,21 +207,11 @@ export default function Site({ page, lang, t }) {
   const [request, setRequest] = useState(null);
   const dialog = useRef(null);
   const main = useRef(null);
-  useScrollMotion(main, page === 0);
+  useScrollMotion(main);
   const urls = routes(lang);
   const course = t.courses[page - 5];
-  const label = (id) => (id === 8 ? t.teachers : t.nav[id]);
-  const city = (
-    <Image
-      className="city"
-      src="/warsaw.png"
-      width={1419}
-      height={1108}
-      alt={t.city}
-      preload
-      sizes="(max-width:820px) 96vw,50vw"
-    />
-  );
+  const label = (id) =>
+    id === 9 ? t.game.title : id === 8 ? t.teachers : t.nav[id];
   function open(title, message, teacher = false) {
     setRequest({ title, message, teacher });
     dialog.current.showModal();
@@ -204,7 +234,7 @@ export default function Site({ page, lang, t }) {
         <div className="wrap bar">
           <Logo href={urls[0]} />
           <nav className={menu ? "open" : ""}>
-            {[0, 1, 2, 8, 3].map((id) => (
+            {[0, 1, 9, 2, 8, 3].map((id) => (
               <Link
                 href={urls[id]}
                 key={id}
@@ -247,7 +277,9 @@ export default function Site({ page, lang, t }) {
         </div>
       </header>
       <main ref={main} className={page === 0 ? "landing" : undefined}>
-        {page === 0 ? (
+        {page === 9 ? (
+          <Games t={t} />
+        ) : page === 0 ? (
           <>
             <Hero t={t} urls={urls} open={open} />
             <div className="bg-accent text-white">
@@ -284,9 +316,14 @@ export default function Site({ page, lang, t }) {
                   <ArrowRight size={18} />
                 </Link>
               </div>
-              <Cards t={t} urls={urls} />
+              <CoursePicker t={t} urls={urls} open={open}>
+                <Cards t={t} urls={urls} />
+              </CoursePicker>
             </section>
-            <Practice copy={t.practice} />
+            <SceneLesson type="market" t={t} href={urls[5]} />
+            <CafeLesson copy={t.home} href={urls[7]} />
+            <SceneLesson type="station" t={t} href={urls[9] + "?mode=trip"} />
+            <WordRibbon copy={t.scenes} />
             <section className="wrap section team-block">
               <div data-reveal className="section-title mb-9">
                 <h2>
@@ -299,10 +336,12 @@ export default function Site({ page, lang, t }) {
               </div>
               <Teachers t={t} open={open} />
             </section>
+            <PlayShelf t={t} href={urls[9]} />
+            <Practice copy={t.practice} game={t.game} href={urls[9]} />
           </>
         ) : (
           <section className={"wrap interior page" + page}>
-            <div className="lead">
+            <div className="lead" data-reveal>
               {course ? (
                 <Link className="back" href={urls[1]}>
                   <ArrowLeft size={19} />
@@ -357,26 +396,32 @@ export default function Site({ page, lang, t }) {
                       )
                     }
                   >
-                    {t.join}
+                    {page === 7 ? t.picker.club : t.join}
                     <ArrowUpRight size={20} />
                   </button>
+                  <Skyline index={page - 5} />
                 </>
               )}
               {page === 8 && <p>{t.studio.intro}</p>}
             </div>
-            {page === 1 && <Cards t={t} urls={urls} />}
-            {page === 2 && city}
-            {page === 3 && <Questions t={t} />}
+            {page === 1 && (
+              <CoursePicker t={t} urls={urls} open={open}>
+                <Cards t={t} urls={urls} />
+              </CoursePicker>
+            )}
+            {page === 2 && <Postcard t={t} />}
+            {page === 3 && <Questions t={t} lang={lang} contact={contact} />}
             {page === 4 && (
-              <div className="composer">
+              <div className="composer" data-reveal="1">
+                <Stamp index={2} />
                 <h2 className="text-2xl mb-4">{t.write}</h2>
-                <Message t={t} initial={t.message} />
+                <Message t={t} initial={t.message} teacher />
               </div>
             )}
             {page === 8 && <Teachers t={t} open={open} featured />}
             {course && (
-              <article className={"topics tone" + page}>
-                <Artwork index={page - 5} />
+              <article data-reveal="1" className={"topics tone" + page}>
+                <Stamp index={page - 5} />
                 <h2>{t.topics}</h2>
                 <ul>
                   {course.topics.map((item) => (
@@ -388,16 +433,45 @@ export default function Site({ page, lang, t }) {
             )}
           </section>
         )}
+        {[1, 2, 8].includes(page) && (
+          <section className="guide">
+            <div className="wrap section grid items-center gap-9 lg:grid-cols-2 lg:gap-20">
+              <Image
+                data-reveal
+                className="w-full mix-blend-multiply"
+                src="/wroclaw.png"
+                alt="Wrocław"
+                width={1536}
+                height={1024}
+                sizes="(max-width:1024px) 90vw,43vw"
+              />
+              <div data-reveal="1">
+                <div className="eyebrow text-accent">{t.lessonGuide.label}</div>
+                <h2 className="mt-4 mb-5">
+                  {t.lessonGuide.titles[page === 8 ? 1 : 0]}
+                </h2>
+                <p>{t.lessonGuide.notes[page === 8 ? 1 : 0]}</p>
+                <div className="mt-7">{contact}</div>
+              </div>
+            </div>
+          </section>
+        )}
         {page === 2 && (
           <section className="wrap section border-t border-line">
-            <h2>{t.teachers}</h2>
+            <h2 data-reveal>{t.teachers}</h2>
             <Teachers t={t} open={open} />
           </section>
         )}
         {(course || page === 8) && (
           <section className="wrap section border-t border-line">
             <h2>{course ? t.landing.other : t.heading}</h2>
-            <Cards t={t} urls={urls} exclude={course ? page : undefined} />
+            {course ? (
+              <Cards t={t} urls={urls} exclude={page} />
+            ) : (
+              <CoursePicker t={t} urls={urls} open={open}>
+                <Cards t={t} urls={urls} />
+              </CoursePicker>
+            )}
           </section>
         )}
         {[0, 1, 4].includes(page) && (
@@ -411,14 +485,14 @@ export default function Site({ page, lang, t }) {
                 </Link>
               )}
             </div>
-            <Questions t={t} />
+            <Questions t={t} lang={lang} />
           </section>
         )}
         {[0, 1, 2].includes(page) && (
           <section className="bg-accent text-white">
             <div
               data-reveal
-              className="wrap flex flex-wrap items-center justify-between gap-6 py-10 sm:py-12"
+              className="invitation wrap flex flex-wrap items-center justify-between gap-6 py-10 sm:py-12"
             >
               <h2>{t.landing.start}</h2>
               <svg
@@ -460,7 +534,7 @@ export default function Site({ page, lang, t }) {
             </div>
             <div className="footlinks">
               <h3>{t.menu}</h3>
-              {[0, 2, 8, 3].map((id) => (
+              {[0, 9, 2, 8, 3].map((id) => (
                 <Link key={id} href={urls[id]}>
                   {label(id)}
                 </Link>
@@ -505,13 +579,10 @@ export default function Site({ page, lang, t }) {
                 </Link>
               ))}
             </div>
-            <a href="#top" className="secondary">
-              {t.landing.top}
-              <ArrowUp size={16} />
-            </a>
           </div>
         </div>
       </footer>
+      <BackTop label={t.landing.top} />
       <dialog
         ref={dialog}
         aria-labelledby="title"

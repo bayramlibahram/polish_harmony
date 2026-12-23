@@ -26,7 +26,9 @@ export default function Teachers({ t, open, featured = false }) {
               <p className="mt-1 text-sm sm:text-base">{t.role}</p>
             </div>
           </div>
-          <p className="my-4 text-base">{t.studio.bios[index]}</p>
+          <blockquote className="teacher-voice">
+            {t.studio.bios[index]}
+          </blockquote>
           <button
             className="secondary"
             onClick={() =>

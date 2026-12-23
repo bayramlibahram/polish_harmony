@@ -22,6 +22,11 @@ function resolve({ lang, path = [] }) {
 }
 export async function generateMetadata({ params }) {
   const { page, t } = resolve(await params);
+  if (page === 9)
+    return {
+      title: t.game.title + " | Polish Harmony",
+      description: t.game.intro,
+    };
   const course = t.courses[page - 5];
   return {
     title:

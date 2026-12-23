@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 
-export default function useScrollMotion(root, enabled) {
+export default function useScrollMotion(root) {
   useEffect(() => {
-    if (!enabled || !root.current || !window.IntersectionObserver) return;
+    if (!root.current || !window.IntersectionObserver) return;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const running = new Set();
     const observer = new IntersectionObserver(
@@ -12,13 +12,18 @@ export default function useScrollMotion(root, enabled) {
           observer.unobserve(target);
           if (preference.matches || !target.animate) continue;
           const offset = Number(target.dataset.reveal) || 0;
+          const { side } = target.dataset;
+          const x = side === "left" ? -1 : side === "right" ? 1 : 0;
+          const start = x
+            ? "translateX(" + x * Math.min(64, innerWidth * 0.08) + "px)"
+            : "translateY(24px)";
           const animation = target.animate(
             [
-              { opacity: 0, transform: "translateY(24px)" },
+              { opacity: 0, transform: start },
               { opacity: 1, transform: "translateY(0)" },
             ],
             {
-              duration: 540,
+              duration: x ? 780 : 540,
               delay: innerWidth >= 768 ? offset * 85 : 0,
               easing: "cubic-bezier(.2,.7,.25,1)",
               fill: "backwards",
@@ -43,5 +48,5 @@ export default function useScrollMotion(root, enabled) {
       preference.removeEventListener("change", stop);
       stop();
     };
-  }, [enabled, root]);
+  }, [root]);
 }

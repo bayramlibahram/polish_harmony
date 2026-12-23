@@ -16,6 +16,7 @@ const paths = {
     "b1-telc",
     "danisiq-klubu",
     "muellimler",
+    "oyun",
   ],
   en: [
     "",
@@ -27,6 +28,7 @@ const paths = {
     "b1-telc",
     "conversation-club",
     "teachers",
+    "games",
   ],
   ru: [
     "",
@@ -38,6 +40,7 @@ const paths = {
     "b1-telc",
     "klub",
     "prepodavateli",
+    "igry",
   ],
   tr: [
     "",
@@ -49,6 +52,7 @@ const paths = {
     "b1-telc",
     "konusma-kulubu",
     "ogretmenler",
+    "oyun",
   ],
   pl: [
     "",
@@ -60,6 +64,7 @@ const paths = {
     "b1-telc",
     "klub",
     "nauczyciele",
+    "gry",
   ],
 };
 export function routes(lang) {
