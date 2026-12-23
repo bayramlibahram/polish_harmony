@@ -1,4 +1,38 @@
 export default {
+  studio: {
+    intro:
+      "Napisz, do czego potrzebujesz języka polskiego. Razem ustalimy, od czego zacząć.",
+    bios: [
+      "Czasem wiesz dokładnie, co chcesz powiedzieć, ale brakuje Ci słów po polsku. U mnie na lekcji nie musisz się spieszyć. Powiedz, jak potrafisz, a resztę dopracujemy razem.",
+      "Lubię zaczynać lekcję od rozmowy o tym, jak Ci minął dzień. Wydarzyło się dziś coś ciekawego? Spróbujmy opowiedzieć o tym po polsku.",
+    ],
+    subjects: ["Terminy", "Mój poziom", "Ceny"],
+    prompts: [
+      "Jakie dni i godziny są dostępne?",
+      "Jak sprawdzić, od którego poziomu zacząć?",
+      "Ile kosztują zajęcia?",
+    ],
+    translations: [
+      "O której odjeżdża kolejny tramwaj?",
+      "Czy możemy spotkać się jutro zamiast dzisiaj?",
+      "Jak lubisz spędzać wolny czas?",
+    ],
+    example: "Przykład",
+    show: "Pokaż inny wariant",
+    hide: "Ukryj wariant",
+  },
+  slider: {
+    prev: "Poprzedni slajd",
+    next: "Następny slajd",
+    exam: ["Przygotuj się", "do egzaminu."],
+    club: ["Porozmawiaj", "z nami!"],
+  },
+  landing: {
+    start: "Zaczynamy?",
+    other: "Inne kursy",
+    top: "Do góry",
+    phrases: ["Na powitanie", "Rano", "Z wdzięcznością", "Na pożegnanie"],
+  },
   teachers: "Nauczyciele",
   role: "Nauczycielka języka polskiego",
   ask: "Zapytaj o lekcje",

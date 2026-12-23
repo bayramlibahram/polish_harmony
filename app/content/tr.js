@@ -1,4 +1,38 @@
 export default {
+  studio: {
+    intro:
+      "Lehçeyi neden öğrenmek istediğini bize anlat. Nereden başlayacağına birlikte karar verelim.",
+    bios: [
+      "Bazen ne söylemek istediğini biliyorsun ama Lehçesi bir türlü aklına gelmiyor. Benim dersimde acelemiz yok. Sen aklına geldiği gibi söyle, gerisini birlikte toparlarız.",
+      "Derslerimde seninle günlük hayattan konuşmayı seviyorum. Mesela bugün başına ilginç bir şey geldiyse gel, onu Lehçe anlatmayı deneyelim.",
+    ],
+    subjects: ["Ders saatleri", "Seviyem", "Ücretler"],
+    prompts: [
+      "Hangi gün ve saatler uygun?",
+      "Hangi seviyeden başlamam gerektiğini nasıl öğrenebilirim?",
+      "Ders ücreti ne kadar?",
+    ],
+    translations: [
+      "Sonraki tramvay saat kaçta?",
+      "Görüşmeyi yarına alabilir miyiz?",
+      "Boş zamanlarında ne yapmayı seversin?",
+    ],
+    example: "Örnek",
+    show: "Çeviriyi göster",
+    hide: "Çeviriyi gizle",
+  },
+  slider: {
+    prev: "Önceki slayt",
+    next: "Sonraki slayt",
+    exam: ["Sınava", "hazırlan."],
+    club: ["Konuşma", "kulübüne katıl."],
+  },
+  landing: {
+    start: "Başlamaya hazır mısın?",
+    other: "Diğer dersler",
+    top: "Yukarı",
+    phrases: ["Selam!", "Günaydın!", "Teşekkürler!", "Görüşürüz!"],
+  },
   teachers: "Öğretmenlerimiz",
   role: "Lehçe öğretmeni",
   ask: "Dersleri sor",

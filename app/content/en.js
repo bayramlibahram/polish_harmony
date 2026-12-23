@@ -1,4 +1,38 @@
 export default {
+  studio: {
+    intro:
+      "Tell us what you’d like to do in Polish. We’ll help you find a starting point.",
+    bios: [
+      "Sometimes you know exactly what you want to say, but the Polish words just won’t come. I’m happy to give you time. Say it however you can, and we’ll work out the rest together.",
+      "I like to start with something from your day. Did something funny happen on your way to work? Let’s see how you’d tell that story in Polish.",
+    ],
+    subjects: ["Schedule", "My level", "Prices"],
+    prompts: [
+      "Which days and times are available?",
+      "How can I find out what level to start at?",
+      "How much do lessons cost?",
+    ],
+    translations: [
+      "What time is the next tram?",
+      "Can we move the meeting to tomorrow?",
+      "What do you like to do in your free time?",
+    ],
+    example: "Example",
+    show: "Show translation",
+    hide: "Hide translation",
+  },
+  slider: {
+    prev: "Previous slide",
+    next: "Next slide",
+    exam: ["Get ready", "for the exam."],
+    club: ["Join the", "speaking club."],
+  },
+  landing: {
+    start: "Ready to get started?",
+    other: "Other courses",
+    top: "Back to top",
+    phrases: ["Hi!", "Good morning!", "Thank you!", "See you!"],
+  },
   teachers: "Our teachers",
   role: "Polish teacher",
   ask: "Ask about lessons",

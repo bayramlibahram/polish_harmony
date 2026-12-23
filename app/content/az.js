@@ -47,11 +47,44 @@ const questions = [
   ],
 ];
 export default {
+  studio: {
+    intro:
+      "Afərin və İlahə ilə tanış ol. Dərs saatlarını və hansı səviyyədən başlaya biləcəyini buradan soruşa bilərsən.",
+    bios: [
+      "Nə demək istədiyini bilirsən, amma polyakca sözlər yadına düşmür? Mənim dərsimdə tələsməyə ehtiyac yoxdur. Sən bacardığın kimi de, qalanını birlikdə düzəldərik.",
+      "Dərsə “Günün necə keçdi?” sualı ilə başlamağı sevirəm. Bu gün başına maraqlı bir şey gəlibsə, gəl onu polyakca danışmağa çalışaq.",
+    ],
+    subjects: ["Dərs saatları", "Səviyyəm", "Qiymət"],
+    prompts: [
+      "Hansı günlər və saatlar boşdur?",
+      "Hansı səviyyədən başlamalı olduğumu necə öyrənə bilərəm?",
+      "Dərslərin qiyməti nə qədərdir?",
+    ],
+    translations: [
+      "Növbəti tramvay saat neçədədir?",
+      "Görüşü sabaha keçirə bilərik?",
+      "Boş vaxtında nə etməyi xoşlayırsan?",
+    ],
+    example: "Nümunə",
+    show: "Tərcüməni göstər",
+    hide: "Tərcüməni gizlət",
+  },
+  slider: {
+    prev: "Əvvəlki slayd",
+    next: "Növbəti slayd",
+    exam: ["İmtahana", "hazırlaş."],
+    club: ["Danışıq klubu", "səni gözləyir."],
+  },
+  landing: {
+    start: "Başlamağa hazırsan?",
+    other: "Digər dərslər",
+    top: "Yuxarı",
+    phrases: ["Salam!", "Sabahınız xeyir!", "Təşəkkürlər!", "Görüşərik!"],
+  },
   teachers: "Müəllimlərimiz",
   role: "Polyak dili müəllimi",
   ask: "Dərslər haqqında soruş",
-  teacherMessage:
-    "Salam! {name} müəllimənin dərsləri haqqında məlumat almaq istəyirəm.",
+  teacherMessage: "Salam! {name} müəllimənin dərsləri ilə maraqlanıram.",
   group: "WhatsApp qrupu",
 
   courses,
